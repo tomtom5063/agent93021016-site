@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>單場/場中開盤提醒服務｜花惹發 93021016</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#13161b; --ink2:#2b313a; --mut:#6b7380; --mut2:#9aa2ad;
+    --paper:#ffffff; --soft:#f5f7fa; --line:#e7eaef;
+    --brand:#d81e27; --brand-d:#a4121a; --line-g:#06C755; --line-gd:#04a548; --gold:#f6b400;
+    --acc:#0ea5e9; --acc-d:#0784bd; --acc-soft:#e2f4fd; --max:540px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:radial-gradient(1200px 600px at 50% -200px,#fff 0%,rgba(255,255,255,0) 60%),linear-gradient(180deg,#e9edf2 0%,#f4f6f9 100%);
+    min-height:100vh;color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+    line-height:1.7;-webkit-font-smoothing:antialiased;padding:20px 0 40px}
+  .app{max-width:var(--max);margin:0 auto;background:var(--paper);border-radius:26px;overflow:hidden;box-shadow:0 18px 60px -12px rgba(19,22,27,.28),0 4px 14px rgba(19,22,27,.08);border:1px solid rgba(255,255,255,.6)}
+
+  .hero{position:relative;overflow:hidden;color:#fff;display:flex;flex-direction:column;min-height:298px;
+    background:
+      radial-gradient(520px 320px at 88% -40px,var(--acc-soft) 0%,rgba(0,0,0,0) 62%),
+      radial-gradient(420px 300px at -10% 120%,rgba(216,30,39,.28) 0%,rgba(0,0,0,0) 60%),
+      linear-gradient(158deg,#191d25 0%,#10131a 58%,#0c0e13 100%);
+    padding:18px 20px 16px}
+  .hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.055) 1px,transparent 1.4px);background-size:16px 16px;opacity:.6;pointer-events:none}
+  .htop{position:relative;z-index:2;display:flex;align-items:center;gap:11px}
+  .mark{width:46px;height:46px;border-radius:50%;background:#fff;object-fit:contain;padding:3px;flex:0 0 auto;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+  .bname{display:flex;flex-direction:column;line-height:1.3}
+  .bname b{font-size:15px;font-weight:900;letter-spacing:.2px}
+  .bname span{font-size:11.5px;color:#aeb6c2;font-weight:500;margin-top:1px}
+  .status{position:relative;z-index:2;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin:15px 0 0;
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(4px);color:#fff;font-weight:700;font-size:13px;padding:7px 14px 7px 11px;border-radius:999px;
+    animation:rise .5s ease .05s both}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 var(--acc);animation:pulse 2.2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 70%,transparent)}70%{box-shadow:0 0 0 9px rgba(0,0,0,0)}100%{box-shadow:0 0 0 0 rgba(0,0,0,0)}}
+  h1{position:relative;z-index:2;margin:13px 0 0;font-size:27px;line-height:1.36;font-weight:900;letter-spacing:.2px;max-width:63%;animation:rise .6s ease .12s both}
+  h1 .kick{display:block;font-size:23px;line-height:1.4;color:var(--acc);letter-spacing:.6px;white-space:nowrap;margin-bottom:3px}
+  h1 .ln{display:block;white-space:nowrap}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .mascot{position:absolute;right:-8px;bottom:6px;width:128px;z-index:1;pointer-events:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45));
+    animation:mascotIn .7s ease .18s both,float 5.5s ease-in-out 1.1s infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @keyframes mascotIn{from{opacity:0;transform:translateY(18px) scale(.95)}to{opacity:1;transform:none}}
+  .spark{position:absolute;left:0;right:0;top:66px;z-index:0;width:100%;height:150px;opacity:.3}
+  .hero-cta{position:relative;z-index:3;display:flex;flex-wrap:wrap;gap:9px;justify-content:flex-start;margin-top:auto;padding-top:14px;padding-right:118px;animation:rise .6s ease .26s both}
+  .hb{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:42px;padding:0 16px;border-radius:11px;text-decoration:none;font-weight:800;font-size:14.5px;color:#fff;white-space:nowrap;transition:transform .12s,box-shadow .12s}
+  .hb:active{transform:translateY(1px)}
+  .hb svg{width:18px;height:18px;flex:0 0 auto}
+  .hb-line{background:linear-gradient(135deg,#0ad563,var(--line-gd));box-shadow:0 8px 18px -7px rgba(6,199,85,.6)}
+  .hb-site{background:linear-gradient(135deg,var(--brand),var(--brand-d));box-shadow:0 8px 18px -7px rgba(216,30,39,.55)}
+  .hb-hub{background:linear-gradient(135deg,#3b82f6,#2563eb);box-shadow:0 8px 18px -7px rgba(37,99,235,.55)}
+
+  main{padding:18px 20px 6px}
+  .hook{display:flex;gap:11px;align-items:center;background:var(--acc-soft);border:1px solid color-mix(in srgb,var(--acc) 26%,transparent);
+    border-radius:14px;padding:13px 15px;margin:0 0 15px;font-size:14px;color:var(--ink2);line-height:1.65;text-decoration:none;transition:border-color .12s,box-shadow .12s,transform .12s}
+  .hook:hover{border-color:color-mix(in srgb,var(--acc) 55%,transparent);box-shadow:0 4px 14px rgba(19,22,27,.07)}
+  .hook:active{transform:translateY(1px)}
+  .hook .hk-ic{flex:0 0 auto;width:36px;height:36px}
+  .hook .hk-ic svg{width:100%;height:100%;display:block;border-radius:10px;box-shadow:0 2px 8px rgba(6,199,85,.35)}
+  .hook b{color:var(--ink)}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 17px;margin:0 0 14px;box-shadow:0 2px 10px rgba(19,22,27,.04)}
+  .card.awards{background:linear-gradient(170deg,#fffdf4,#fff);border-color:#f0e4bd}
+  .ch{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:16px;font-weight:900;color:var(--ink)}
+  .ci{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:16px;flex:0 0 auto;background:var(--acc-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 22%,transparent)}
+  .ulist{list-style:none;margin:0;padding:0}
+  .ulist li{position:relative;padding:7px 0 7px 26px;font-size:14.5px;border-bottom:1px dashed var(--line)}
+  .ulist li:last-child{border-bottom:0}
+  .ulist li::before{content:"";position:absolute;left:4px;top:14px;width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+  .steps{list-style:none;margin:0;padding:0}
+  .steps li{display:flex;gap:12px;padding:9px 0;align-items:flex-start}
+  .steps li+li{border-top:1px dashed var(--line)}
+  .sn{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font-weight:900;font-size:14px;display:grid;place-items:center;box-shadow:0 3px 8px color-mix(in srgb,var(--acc) 45%,transparent)}
+  .st{font-size:14.5px;padding-top:1px}
+  .feats{display:flex;flex-direction:column;gap:12px}
+  .feat{display:flex;gap:12px;align-items:flex-start}
+  .fi{flex:0 0 auto;width:38px;height:38px;border-radius:11px;background:var(--acc-soft);display:grid;place-items:center;font-size:19px}
+  .feat b{font-size:14.5px}
+  .feat p{margin:2px 0 0;color:var(--mut);font-size:13px;line-height:1.55}
+  .medals{display:flex;flex-wrap:wrap;gap:8px}
+  .medal{background:#fff;border:1px solid #efe3b6;color:#7a5c00;font-weight:700;font-size:13px;padding:7px 11px;border-radius:10px}
+  .note{display:flex;gap:10px;align-items:flex-start;background:var(--acc-soft);border:1px solid color-mix(in srgb,var(--acc) 26%,transparent);border-radius:14px;padding:13px 15px;margin:0 0 14px;font-size:13.5px;color:var(--ink2);line-height:1.6}
+  .note .ni{flex:0 0 auto;font-size:16px}
+  .note b{color:var(--ink)}
+  .trust{display:flex;justify-content:center;gap:8px 16px;flex-wrap:wrap;margin:16px 2px 2px;color:var(--mut);font-size:12px}
+  .trust span{display:inline-flex;align-items:center;gap:5px}
+
+  footer{background:var(--soft);border-top:1px solid var(--line);padding:18px 20px 24px;margin-top:18px}
+  .warn{background:#fff8e6;border:1px solid #f0d58a;color:#7a4d00;border-radius:12px;padding:11px 13px;font-size:12px;font-weight:600;line-height:1.6;margin:0 0 12px}
+  .store{font-size:12.5px;color:var(--ink2);display:flex;gap:6px;align-items:flex-start;margin:0 0 10px}
+  .flinks{display:flex;flex-wrap:wrap;gap:8px 10px}
+  .flinks a{font-size:12.5px;color:var(--brand-d);text-decoration:none;font-weight:700;border:1px solid var(--line);background:#fff;padding:6px 11px;border-radius:999px}
+  .flinks a:hover{border-color:var(--brand)}
+
+  @media (max-width:560px){
+    body{padding:0 0 28px}
+    .app{border-radius:0;box-shadow:none;border-left:0;border-right:0;border-top:0}
+    h1{font-size:24px;max-width:58%}
+    h1 .kick{font-size:21px}
+    .mascot{width:112px;bottom:4px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important}
+    .status,h1,.hero-cta,.mascot{opacity:1!important;transform:none!important}
+    .spark path{stroke-dashoffset:0!important}
+  }
+</style>
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div class="htop">
+        <img class="mark" src="../assets/tsl-mark.png" alt="台灣運彩">
+        <div class="bname"><b>花惹發運動彩券行（證號 93021016）</b><span>台灣運彩績優經銷商</span></div>
+      </div>
+      <div class="status"><span class="dot"></span>開盤提醒服務已開通</div>
+      <h1>單場/場中（Live）開盤提醒，已為您開通。</h1>
+      <img class="mascot" src="../assets/m-s07.webp" alt="花惹發吉祥物">
+      <svg class="spark" viewBox="0 0 540 150" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#0ea5e9" stop-opacity="0"/>
+          <stop offset="55%" stop-color="#0ea5e9" stop-opacity=".9"/>
+          <stop offset="100%" stop-color="#ffffff" stop-opacity=".9"/></linearGradient></defs>
+        <path d="M0,110 L60,92 L110,100 L160,64 L210,82 L270,40 L330,70 L390,34 L450,58 L510,22 L540,38"
+          fill="none" stroke="url(#sg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+          style="stroke-dasharray:960;stroke-dashoffset:960;animation:draw 1.7s ease .3s forwards"/>
+        <style>@keyframes draw{to{stroke-dashoffset:0}}</style>
+      </svg>
+      <div class="hero-cta">
+        <a class="hb hb-line" href="https://lin.ee/XRVZUMp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.07.76.22.87.5.1.26.07.66.03.92l-.14.84c-.04.25-.2.98.86.53 1.06-.45 5.7-3.36 7.78-5.75C21.3 14.9 22 13.05 22 11c0-4.4-4.5-8-10-8Z"/></svg>LINE 官方</a>
+        <a class="hb hb-site" href="https://agent93021016.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 11.5 12 4l9 7.5v8A1.5 1.5 0 0 1 19.5 21H14v-6h-4v6H4.5A1.5 1.5 0 0 1 3 19.5Z"/></svg>回官網</a>
+        <a class="hb hb-hub" href="https://data.agent93021016.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 13h3.2v7H4zm6.4-6h3.2v13h-3.2zM16.8 3H20v17h-3.2z"/></svg>數據中心</a>
+      </div>
+    </header>
+
+    <main>
+      <a class="hook" href="https://lin.ee/XRVZUMp" target="_blank" rel="noopener"><span class="hk-ic"><svg viewBox="0 0 48 48" aria-label="LINE 官方帳號"><rect width="48" height="48" rx="12" fill="#06C755"/><path fill="#fff" d="M24 11.2c-7.14 0-12.95 4.66-12.95 10.4 0 5.14 4.6 9.45 10.82 10.27.42.09 1 .28 1.14.64.12.33.08.85.04 1.18l-.18 1.1c-.05.33-.26 1.31 1.15.72 1.41-.6 7.6-4.48 10.37-7.68 1.9-2.09 2.56-4.21 2.56-6.52 0-5.75-5.8-10.4-12.95-10.4Z"/><text x="24" y="24.9" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="8.6" fill="#06C755">LINE</text></svg></span><div>開盤提醒透過 LINE 推播送達，<b>可向 LINE 客服專員確認設定，不漏接每一場重要賽事</b>。</div></a>
+      <section class="card">
+    <h2 class="ch"><span class="ci">🔔</span>向 LINE 客服專員確認・3 步驟不漏接</h2>
+    <ol class="steps"><li><span class="sn">1</span><span class="st">於聊天室傳送「開盤提醒」</span></li><li><span class="sn">2</span><span class="st">LINE 客服專員教您如何設定與使用</span></li><li><span class="sn">3</span><span class="st">可告知常關注的聯盟或球種，為您客製整理推播內容</span></li></ol>
+  </section>
+      <div class="trust">
+        <span>🛡 台灣運彩績優經銷商</span><span>🔖 證號 93021016</span><span>📍 實體門市</span>
+      </div>
+    </main>
+
+    <footer>
+      <div class="flinks">
+        <a href="https://agent93021016.com/privacy.html" target="_blank" rel="noopener">隱私權政策與通知型訊息說明</a>
+        <a href="https://agent93021016.com/" target="_blank" rel="noopener">花惹發官網首頁</a>
+        <a href="https://lin.ee/XRVZUMp" target="_blank" rel="noopener">官方 LINE @w93021016</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
