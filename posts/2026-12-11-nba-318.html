@@ -185,5 +185,6 @@ if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) { var sh = doc
 document.addEventListener("copy", function (e) { var n = (getSelection() || {}).anchorNode; if (n && (n.nodeType === 1 ? n : n.parentElement).closest("main.post")) e.preventDefault(); });
 document.addEventListener("contextmenu", function (e) { if (e.target.closest && e.target.closest("main.post article")) e.preventDefault(); });
 </script>
+<script>(function(){var m=window.matchMedia,P=!!(m&&(m("(hover: none) and (pointer: coarse)").matches||m("(display-mode: standalone)").matches))||navigator.standalone===true;if(!P)return;document.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target.closest&&e.target.closest('a[target="_blank"]');if(!a)return;var u;try{u=new URL(a.href)}catch(x){return}if(!/(^|\.)(lin\.ee|line\.me)$/i.test(u.hostname))return;e.preventDefault();location.href=u.href;},true);})();</script>
 </body>
 </html>
