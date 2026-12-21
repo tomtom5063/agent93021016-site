@@ -37,7 +37,8 @@ body{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;background:#fff6
 .warn .wi{font-size:26px;flex:none}
 .warn b{display:block;font-size:16px;font-weight:900;line-height:1.4}
 .warn span{display:block;font-size:14px;font-weight:700;line-height:1.45;opacity:.95}
-.warn u{text-decoration:none;background:#ffe066;color:#2a1a00;border-radius:4px;padding:0 3px}
+.warn u{text-decoration:none;background:#ffe066;color:#2a1a00;border-radius:4px;padding:0 3px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.warn u:active{background:#ffd000}
 @keyframes blink{0%,100%{box-shadow:0 0 0 0 rgba(211,32,39,.45)}50%{box-shadow:0 0 0 6px rgba(211,32,39,0)}}
 @media (prefers-reduced-motion:reduce){.warn{animation:none}}
 .step{background:#fff;border-radius:18px;margin-top:14px;padding:16px 16px 18px;box-shadow:0 3px 0 #f1dcc6,0 6px 16px rgba(120,60,0,.08)}
@@ -89,7 +90,7 @@ body{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;background:#fff6
   <p>台灣運彩經銷商證號 93021016</p>
 </div>
 <div class="wrap">
-  <div class="warn"><span class="wi">🚨</span><div><b>已有會員填錯證號，損失很多福利！</b><span>送出無法修改，請務必按<u>「複製」</u></span></div></div>
+  <div class="warn"><span class="wi">🚨</span><div><b>已有會員填錯證號，損失很多福利！</b><span>送出無法修改，請務必按<u id="cp2" role="button" tabindex="0" aria-label="複製證號 93021016">「複製」</u></span></div></div>
 
   <div class="step">
     <div class="sh"><i>1</i>先按這裡複製證號</div>
@@ -145,11 +146,15 @@ body{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;background:#fff6
   }
   var go = document.querySelector(".btn.go");
   go.addEventListener("click", function () { if (window.gtag) gtag("event", "click_transfer", { step: "copy_page", link_url: go.href }); });
-  btn.addEventListener("click", function () {
-    if (window.gtag) gtag("event", "copy_dealer_id", { step: "copy_page" });
+  function copy(src) {
+    if (window.gtag) gtag("event", "copy_dealer_id", { step: "copy_page", from: src });
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(NUM).then(done, fallback);
     else fallback();
-  });
+  }
+  btn.addEventListener("click", function () { copy("button"); });
+  var cp2 = document.getElementById("cp2");
+  cp2.addEventListener("click", function () { copy("warning"); });
+  cp2.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); copy("warning"); } });
 })();
 </script>
 </body>
