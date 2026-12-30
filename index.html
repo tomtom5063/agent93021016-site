@@ -1850,7 +1850,7 @@ if(n)gtag('event',n,s?{step:s,link_url:a.href}:{link_url:a.href});},true);})();<
     var dlg = document.getElementById("postDlg");
     function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
     function md(d) { var p = d.split("-"); return +p[1] + "/" + +p[2]; }
-    function pickOf(p) { return p.market + "　" + p.selection + " @" + p.odds; }
+    function pickOf(p) { return p.lock ? "🔒 VIP 會員賽前限定" : p.market + "　" + p.selection + " @" + p.odds; }
     var RES = { win: ["win", "推薦過關"], lose: ["lose", "推薦沒過"], push: ["走盤", "走盤，退還本金", 1], "void": ["延賽", "延賽，依規定退款", 1] };
     var MK_PATH = { win: "M5 12.5l4.5 4.5L19 7.5", lose: "M7 7l10 10M17 7L7 17" };
     function faceOf(r) {
@@ -1875,6 +1875,7 @@ if(n)gtag('event',n,s?{step:s,link_url:a.href}:{link_url:a.href});},true);})();<
       return "posts/" + p.date + "-" + p.league.toLowerCase() + "-" + p.gameNum + ".html";
     }
     function openPost(p) {
+      if (p.lock) { var lu = pageOf(p); if (lu) location.href = lu; return; }
       document.getElementById("pdMeta").textContent =
         lgLabel(p.league) + "｜" + p.date + "｜賽事編號 " + p.gameNum + (p.stage ? "・" + p.stage : "") + (isMain(p) ? "・👍主推" : "") + "｜開賽（台北）" + p.startTW +
         (p.trial ? "｜試產版（未實際發出）" : "") +
